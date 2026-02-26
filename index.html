@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYSC 내부 공유용 리포트 - 사회연대경제 정책과 지역사회 자산화 전략</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1D4ED8;
+            --primary-light: #EFF6FF;
+            --text-main: #1E293B;
+            --text-muted: #475569;
+            --bg-body: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --border-color: #E2E8F0;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .report-container {
+            background-color: var(--bg-card);
+            max-width: 900px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            padding: 60px 80px;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-top: 0;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 60px;
+            margin-bottom: 24px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 40px;
+            margin-bottom: 16px;
+            color: #0F172A;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 i {
+            color: var(--primary-color);
+            font-size: 22px;
+        }
+
+        h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 24px;
+            margin-bottom: 10px;
+            color: #334155;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 16px;
+            word-break: keep-all;
+        }
+
+        ul {
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            word-break: keep-all;
+        }
+
+        li::marker {
+            color: var(--text-muted);
+        }
+
+        strong {
+            font-weight: 700;
+            color: #0F172A;
+        }
+
+        /* Components */
+        .badge {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .meta-info {
+            display: flex;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .meta-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .highlight-box {
+            background-color: var(--primary-light);
+            border-left: 4px solid var(--primary-color);
+            padding: 24px 30px;
+            border-radius: 0 8px 8px 0;
+            margin: 30px 0;
+        }
+
+        .highlight-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+
+        .highlight-box ul:last-child {
+            margin-bottom: 0;
+        }
+
+        .profile-card {
+            background-color: #F8FAFC;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .speaker-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        .speaker-header .avatar {
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .speaker-info h4 {
+            margin: 0 0 4px 0;
+            font-size: 18px;
+            color: #0F172A;
+        }
+
+        .speaker-info p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Utility */
+        .text-accent {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .report-container {
+                padding: 40px 24px;
+            }
+            h1 { font-size: 28px; }
+            h2 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="report-container">
+        
+        <div class="badge">MYSC 내부 공유용 요약 리포트</div>
+        
+        <h1>사회연대경제 정책과<br>지역사회 자산화 전략 토론회</h1>
+        
+        <div class="meta-info">
+            <span><i class="fa-regular fa-calendar"></i> 2026. 02. 26</span>
+            <span><i class="fa-solid fa-location-dot"></i> 지방시대위원회 혁신자치전문위원회 주관</span>
+        </div>
+
+        <!-- 핵심 요약 및 도입 전략 섹션 -->
+        <div class="highlight-box">
+            <h3><i class="fa-solid fa-flag"></i> 핵심 요약 및 도입 전략</h3>
+            <p><strong>참석 목적:</strong> 정부의 사회연대경제 기조 변화 감지 및 이를 통한 신규 사업 기회(브릿지 역할) 발굴.</p>
+            <p><strong>핵심 기조:</strong> 지역소멸, 고립 등 사회적 난제를 '사회연대경제 조직과의 파트너십'을 통해 해결하고자 하며, 이를 위해 '혁신형 민간위탁제' 도입 등 실질적 거버넌스 개편을 준비 중임.</p>
+            
+            <h4 style="margin-top:20px;">💡 MYSC의 역할 및 Action Item</h4>
+            <ul>
+                <li><strong>생태계 빌더 역할:</strong> 민간 조직들이 지역문제 해결 파트너로서 적합한 역량(투명성, 외부 협력 역량 등)을 갖출 수 있도록 돕는 액셀러레이터 역할 수행.</li>
+                <li><strong>거버넌스 시스템 제안:</strong> 뷰티풀커넥트 등 사회혁신 생태계(정부-시장-비영리)를 잇는 시스템 구축 사업 제안 및 수행.</li>
+                <li><strong>성과 측정의 제도화 접목:</strong> 기존 민관협력의 주요 한계점인 '성과평가' 부문을 보완하기 위해, MYSC의 강점인 <strong>사회적 가치 측정 역량 및 최근 중요도가 높아지는 OBF(성과비례보상)</strong>를 현장에 접목.</li>
+            </ul>
+        </div>
+
+        <!-- 1. 발제 세션 요약 -->
+        <h2>1. 발제 세션 요약</h2>
+
+        <h3><i class="fa-solid fa-file-contract"></i> 발제 1: 협치형 민간위탁과 지역 자산화를 위한 법적 제도적 과제</h3>
+        <p style="color: var(--text-muted); margin-bottom: 24px;"><strong>발제자:</strong> 정병순 (서울연구원 선임연구위원)</p>
+
+        <ul>
+            <li><strong>패러다임의 대전환:</strong> 과거 2000년대 초반에 도입된 효율과 실적 중심의 '전통적 민간위탁'은 현재의 복잡한 행정 환경에 맞지 않음. 신뢰와 협력에 기반한 <strong>'민간협약제(혁신형 민간위탁)'</strong>로의 전환이 필수적임.</li>
+            <li><strong>제도적 불합리성 극복:</strong> 
+                <ul>
+                    <li>상위 법률 부재로 인해 지자체마다 편차가 크고, 전문성 없는 위원회 심의가 실효성을 저해함.</li>
+                    <li>예산 및 회계 절차의 경직성을 해소하기 위해 <strong>포괄예산제</strong> 도입과 <strong>불필요한 정산제 폐지</strong>가 필요함 (확정 계약임에도 반환을 강제하는 관행 탈피).</li>
+                </ul>
+            </li>
+            <li><strong>수탁기관의 자생력 확보:</strong>
+                <ul>
+                    <li>민간위탁 예산과 수탁기관의 자체 조달 재원이 한 계정에 묶여 전부 지출해야 하는 모순 해결 (계정 분리 필수).</li>
+                    <li>장기적 자립을 위해 공유재산 사용 수익 허가, 재단법인화 등 지역 자산화 맥락의 지원이 중요함.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3><i class="fa-solid fa-coins"></i> 발제 2: 주민주권 실현을 위한 지역사회 재원 확보와 사회적 금융 활용</h3>
+        <p style="color: var(--text-muted); margin-bottom: 24px;"><strong>발제자:</strong> 김영식 (전국 사회연대경제 지방정부협의회 사무국장)</p>
+
+        <ul>
+            <li><strong>지역순환경제와 금융:</strong> 영국의 프레스턴 사례와 같은 커뮤니티 부 구축(Community Wealth Building)이 핵심임. 지역 자본이 외부로 유출되지 않고 지역 자산화(건물 매입, 협동조합 설립 등)에 쓰이도록 금융이 마중물 역할을 해야 함.</li>
+            <li><strong>금융 자원 활성화 방안:</strong>
+                <ul>
+                    <li><strong>공공 부문:</strong> 지방소멸대응기금 내 서브 펀드 조성, 공공기관 경영평가에 사회적 가치 지표 반영을 통해 공공기관의 참여 견인.</li>
+                    <li><strong>민간 부문:</strong> 지자체 금고(시중은행), 신협, 새마을금고 등 지역 기반 금융기관과의 파트너십 강화.</li>
+                    <li><strong>자조기금 육성:</strong> 공익법인의 투자 참여(5% 룰 완화 등)와 현장 주체들이 스스로 자원을 모으는 자조기금(광진, 제주, 원주 사례 등) 육성이 가장 바람직한 방향임.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- 2. 지정토론 요약 -->
+        <h2>2. 지정토론 핵심 요약</h2>
+
+        <div class="profile-card">
+            <div class="speaker-header">
+                <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="speaker-info">
+                    <h4>박정환</h4>
+                    <p>춘천사회혁신센터장</p>
+                </div>
+            </div>
+            <ul>
+                <li><strong>사회혁신의 제도화:</strong> 사회혁신 노력이 단순 지원을 넘어 정책으로 안착되어야 함. 이재명 정부의 기본사회 체계(기본소득, 기본서비스 등) 역량 구축을 위해 혁신형 민간위탁 제도가 크게 기여할 수 있음.</li>
+                <li><strong>법안의 한계 지적:</strong> 최근 행안부가 발의한 '행정사무 민간위탁법'은 여전히 수직적이고 사회적 가치 지향을 담지 못하고 있어 역행할 우려가 있음.</li>
+            </ul>
+        </div>
+
+        <div class="profile-card">
+            <div class="speaker-header">
+                <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="speaker-info">
+                    <h4>최명식</h4>
+                    <p>국토연구원 연구위원</p>
+                </div>
+            </div>
+            <ul>
+                <li><strong>사회적 부동산의 가치:</strong> 국공유나 사유가 아닌 '제3의 소유권(공유 자산)' 형태인 사회적 부동산 확보가 필요함. 이는 주민 참여를 실질화하고 지역의 젠트리피케이션을 막는 완충지대가 됨.</li>
+                <li><strong>안전성 기반의 공공 지원:</strong> 자산이 투기 시장으로 유출되지 않는 '안전성'만 법적으로 보장된다면, 공공 재원을 부동산 확보에 투입하는 것은 영구적인 가치 창출을 위한 가장 안전한 투자임.</li>
+            </ul>
+        </div>
+
+        <div class="profile-card">
+            <div class="speaker-header">
+                <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="speaker-info">
+                    <h4>박진영</h4>
+                    <p>전국광역시도사회적경제지원센터협의회 정책위원장</p>
+                </div>
+            </div>
+            <ul>
+                <li><strong>네 가지 차원의 자산 구축:</strong> 물리적 공간뿐 아니라 1) 인적 자산(청년 유입), 2) 관계와 신뢰(협업 경험), 3) 클러스터 기반 실험 공간, 4) 부의 순환 체계가 모두 남아야 진정한 자산화임.</li>
+                <li><strong>지원 방식의 혁신:</strong> 개별 기업 보조금 방식은 자본이 순환되지 않음. 사업 종료 후 회계 서류가 아닌 '사람과 신뢰, 공동체적 부'가 남는 구조로 평가지표를 개편해야 함.</li>
+            </ul>
+        </div>
+
+        <div class="profile-card">
+            <div class="speaker-header">
+                <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="speaker-info">
+                    <h4>유한나</h4>
+                    <p>한신대학교 사회혁신경영대학원 교수</p>
+                </div>
+            </div>
+            <ul>
+                <li><strong>자산잠금(Asset Lock)과 포괄 전략:</strong> 개별 조직의 부동산 매입을 넘어 10년 단위의 지역 자산 포트폴리오 설계가 필요함. 특히 자산이 사적으로 유출되지 않도록 하는 '자산잠금'의 제도화가 필수적임.</li>
+                <li><strong>혼합금융 구조의 고도화:</strong> 정책 금융과 주민 출자가 결합된 고도화된 모델이 필요하며, <span class="text-accent">지역 내 투입 예산 유지 비율</span>을 핵심 정책 성과 지표로 설정해야 함.</li>
+            </ul>
+        </div>
+
+        <div class="profile-card">
+            <div class="speaker-header">
+                <div class="avatar"><i class="fa-solid fa-building-user"></i></div>
+                <div class="speaker-info">
+                    <h4>권영우</h4>
+                    <p>행정안전부 사회연대경제제도과장</p>
+                </div>
+            </div>
+            <ul>
+                <li><strong>정부 정책 방향:</strong> 사회연대경제를 통한 지역 소멸 및 양극화 해결 의지가 확고함. 올해 전국적인 지역 자산 실태조사를 시행하여 지속 가능한 사업 모델을 발굴할 예정임.</li>
+                <li><strong>실질적 지원 약속:</strong> 기본법 제정을 적극 지원하고, 공공 구매 의무 조항 등을 통해 사회적 기업이 공공 서비스의 주체로 자리매김할 수 있도록 제도적 틀을 설계하겠음.</li>
+            </ul>
+        </div>
+
+    </main>
+
+</body>
+</html>
